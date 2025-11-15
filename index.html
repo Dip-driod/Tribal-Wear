@@ -1,0 +1,1204 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Discover authentic tribal wear and handicrafts handcrafted by artisans from Northeast India. Ethically sourced, sustainable, and unique designs.">
+    <title>Tribal Wear – Handcrafted from Northeast India</title>
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="assets/images/favicon.png">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- AOS Animation -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    
+    <style>
+:root {
+    --primary-color: #8B5A2B;
+    --secondary-color: #D4A76A;
+    --accent-color: #E74C3C;
+    --dark-color: #2C3E50;
+    --light-color: #F8F5F0;
+    --text-color: #333333;
+    --text-light: #7F8C8D;
+    --transition: all 0.3s ease-in-out;
+    --box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    --border-radius: 12px;
+}
+
+/* Base Styles */
+body {
+    font-family: 'Poppins', sans-serif;
+    color: var(--text-color);
+    line-height: 1.7;
+    padding-top: 85px;
+    background-color: #fff;
+    overflow-x: hidden;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    color: var(--dark-color);
+    line-height: 1.3;
+}
+
+h1 { font-size: 3.5rem; }
+h2 { font-size: 2.5rem; margin-bottom: 1.5rem; }
+h3 { font-size: 1.8rem; }
+
+p {
+    color: var(--text-light);
+    margin-bottom: 1.5rem;
+}
+
+a {
+    color: var(--primary-color);
+    text-decoration: none;
+    transition: var(--transition);
+}
+
+a:hover {
+    color: var(--accent-color);
+    text-decoration: none;
+}
+
+.section-padding {
+    padding: 6rem 0;
+    position: relative;
+}
+
+.section-title {
+    position: relative;
+    margin-bottom: 4rem;
+    text-align: center;
+}
+
+.section-title:after {
+    content: '';
+    position: absolute;
+    bottom: -15px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80px;
+    height: 3px;
+    background: var(--secondary-color);
+}
+
+/* Buttons */
+.btn {
+    padding: 0.8rem 2rem;
+    border-radius: 50px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: var(--transition);
+    border: none;
+    position: relative;
+    overflow: hidden;
+    z-index: 1;
+}
+
+.btn:before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 0%;
+    height: 100%;
+    background-color: rgba(255, 255, 255, 0.2);
+    transition: var(--transition);
+    z-index: -1;
+}
+
+.btn:hover:before {
+    width: 100%;
+}
+
+.btn-primary {
+    background-color: var(--primary-color);
+    border-color: var(--primary-color);
+}
+
+.btn-primary:hover {
+    background-color: var(--dark-color);
+    border-color: var(--dark-color);
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+}
+
+.btn-outline-primary {
+    background-color: transparent;
+    border: 2px solid var(--primary-color);
+    color: var(--primary-color);
+}
+
+.btn-outline-primary:hover {
+    background-color: var(--primary-color);
+    color: #fff;
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+}
+
+/* Navbar */
+.navbar {
+    padding: 1rem 0;
+    background-color: rgba(255, 255, 255, 0.95) !important;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 2px 15px rgba(0, 0, 0, 0.05);
+    transition: var(--transition);
+}
+
+.navbar.scrolled {
+    padding: 0.5rem 0;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+}
+
+.navbar-brand img {
+    height: 50px;
+    transition: var(--transition);
+}
+
+.navbar.scrolled .navbar-brand img {
+    height: 40px;
+}
+
+.navbar .nav-link {
+    font-weight: 500;
+    color: var(--dark-color) !important;
+    margin: 0 0.8rem;
+    position: relative;
+    padding: 0.5rem 0;
+}
+
+.navbar .nav-link:after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    bottom: 0;
+    left: 0;
+    background-color: var(--accent-color);
+    transition: var(--transition);
+}
+
+.navbar .nav-link:hover:after,
+.navbar .nav-link.active:after {
+    width: 100%;
+}
+
+.navbar .navbar-toggler {
+    border: none;
+    padding: 0.5rem;
+}
+
+.navbar .navbar-toggler:focus {
+    box-shadow: none;
+}
+
+.navbar .navbar-toggler-icon {
+    background-image: none;
+    width: 24px;
+    height: 2px;
+    position: relative;
+    transition: var(--transition);
+    background-color: var(--dark-color);
+}
+
+.navbar .navbar-toggler-icon:before,
+.navbar .navbar-toggler-icon:after {
+    content: '';
+    position: absolute;
+    width: 24px;
+    height: 2px;
+    left: 0;
+    background-color: var(--dark-color);
+    transition: var(--transition);
+}
+
+.navbar .navbar-toggler-icon:before {
+    transform: translateY(-6px);
+}
+
+.navbar .navbar-toggler-icon:after {
+    transform: translateY(6px);
+}
+
+.navbar .navbar-toggler[aria-expanded="true"] .navbar-toggler-icon {
+    background-color: transparent;
+}
+
+.navbar .navbar-toggler[aria-expanded="true"] .navbar-toggler-icon:before {
+    transform: rotate(45deg);
+}
+
+.navbar .navbar-toggler[aria-expanded="true"] .navbar-toggler-icon:after {
+    transform: rotate(-45deg);
+}
+
+/* Hero Section */
+.hero-section {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    background: linear-gradient(135deg, rgba(0,0,0,0.7), rgba(0,0,0,0.3)), url('assets/images/hero-bg.jpg') no-repeat center center/cover;
+    color: #fff;
+    padding: 120px 0 80px;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+}
+
+.hero-title {
+    font-size: 4rem;
+    font-weight: 800;
+    margin-bottom: 1.5rem;
+    line-height: 1.2;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.hero-subtitle {
+    font-size: 1.25rem;
+    margin-bottom: 2rem;
+    opacity: 0.9;
+    max-width: 600px;
+}
+
+.hero-buttons .btn {
+    margin-right: 1rem;
+    margin-bottom: 1rem;
+}
+
+.hero-image {
+    position: relative;
+    z-index: 1;
+    animation: float 6s ease-in-out infinite;
+}
+
+@keyframes float {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-20px); }
+    100% { transform: translateY(0px); }
+}
+
+/* Product Cards */
+.product-card {
+    border: none;
+    border-radius: var(--border-radius);
+    overflow: hidden;
+    transition: var(--transition);
+    margin-bottom: 30px;
+    background: #fff;
+    box-shadow: var(--box-shadow);
+    position: relative;
+}
+
+.product-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+}
+
+.product-img {
+    position: relative;
+    overflow: hidden;
+    height: 300px;
+}
+
+.product-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: var(--transition);
+}
+
+.product-card:hover .product-img img {
+    transform: scale(1.05);
+}
+
+.product-badge {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    background: var(--accent-color);
+    color: #fff;
+    padding: 5px 12px;
+    border-radius: 50px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    z-index: 2;
+}
+
+.product-wishlist {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    background: #fff;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-light);
+    cursor: pointer;
+    transition: var(--transition);
+    z-index: 2;
+}
+
+.product-wishlist:hover,
+.product-wishlist.active {
+    color: var(--accent-color);
+    transform: scale(1.1);
+}
+
+.product-body {
+    padding: 1.5rem;
+}
+
+.product-category {
+    font-size: 0.75rem;
+    color: var(--text-light);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 0.5rem;
+    display: block;
+}
+
+.product-title {
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    line-clamp: 2;
+    max-height: 3em;
+    line-height: 1.5em;
+}
+
+.product-price {
+    font-weight: 700;
+    color: var(--primary-color);
+    font-size: 1.25rem;
+    margin-bottom: 1rem;
+}
+
+.product-rating {
+    color: #FFC107;
+    margin-bottom: 1rem;
+    font-size: 0.9rem;
+}
+
+/* Features Section */
+.features-section {
+    background-color: var(--light-color);
+    position: relative;
+    overflow: hidden;
+}
+
+.feature-card {
+    background: #fff;
+    border-radius: var(--border-radius);
+    padding: 2.5rem 2rem;
+    text-align: center;
+    transition: var(--transition);
+    height: 100%;
+    box-shadow: var(--box-shadow);
+    border: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.feature-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+}
+
+.feature-icon {
+    width: 80px;
+    height: 80px;
+    background: rgba(212, 167, 106, 0.1);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1.5rem;
+    font-size: 2rem;
+    color: var(--primary-color);
+    transition: var(--transition);
+}
+
+.feature-card:hover .feature-icon {
+    background: var(--primary-color);
+    color: #fff;
+    transform: rotateY(180deg);
+}
+
+.feature-title {
+    font-size: 1.25rem;
+    margin-bottom: 1rem;
+    font-weight: 600;
+}
+
+.feature-text {
+    color: var(--text-light);
+    margin-bottom: 0;
+}
+
+/* Testimonials */
+.testimonial-section {
+    background: linear-gradient(rgba(44, 62, 80, 0.9), rgba(44, 62, 80, 0.9)), url('assets/images/testimonial-bg.jpg') no-repeat center center/cover;
+    color: #fff;
+    position: relative;
+    padding: 100px 0;
+}
+
+.testimonial-item {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    border-radius: var(--border-radius);
+    padding: 2rem;
+    margin: 1rem;
+    transition: var(--transition);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.testimonial-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+.testimonial-img {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    overflow: hidden;
+    margin: 0 auto 1.5rem;
+    border: 3px solid var(--secondary-color);
+}
+
+.testimonial-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.testimonial-text {
+    font-style: italic;
+    margin-bottom: 1.5rem;
+    position: relative;
+    padding: 0 1rem;
+}
+
+.testimonial-text:before,
+.testimonial-text:after {
+    content: '"';
+    font-family: Georgia, serif;
+    font-size: 3rem;
+    color: var(--secondary-color);
+    position: absolute;
+    opacity: 0.3;
+}
+
+.testimonial-text:before {
+    top: -20px;
+    left: -10px;
+}
+
+.testimonial-text:after {
+    bottom: -40px;
+    right: -10px;
+}
+
+.testimonial-author {
+    font-weight: 600;
+    margin-bottom: 0.25rem;
+}
+
+.testimonial-position {
+    font-size: 0.85rem;
+    opacity: 0.8;
+}
+
+/* Newsletter Section */
+.newsletter-section {
+    background: linear-gradient(135deg, var(--primary-color), var(--dark-color));
+    color: #fff;
+    padding: 80px 0;
+    position: relative;
+    overflow: hidden;
+}
+
+.newsletter-section:before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: url('assets/images/pattern.png') repeat;
+    opacity: 0.1;
+    z-index: 1;
+}
+
+.newsletter-container {
+    position: relative;
+    z-index: 2;
+}
+
+.newsletter-title {
+    font-size: 2.2rem;
+    margin-bottom: 1.5rem;
+    color: #fff;
+}
+
+.newsletter-text {
+    font-size: 1.1rem;
+    margin-bottom: 2rem;
+    opacity: 0.9;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.newsletter-form {
+    max-width: 600px;
+    margin: 0 auto;
+    position: relative;
+}
+
+.newsletter-form .form-control {
+    height: 60px;
+    border-radius: 50px;
+    padding: 0 25px;
+    border: none;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+.newsletter-form .btn {
+    position: absolute;
+    top: 5px;
+    right: 5px;
+    height: 50px;
+    padding: 0 30px;
+    background: var(--accent-color);
+    border-color: var(--accent-color);
+}
+
+.newsletter-form .btn:hover {
+    background: #d62c1a;
+    border-color: #d62c1a;
+}
+
+/* Footer */
+.footer {
+    background-color: var(--dark-color);
+    color: #fff;
+    padding: 80px 0 0;
+    position: relative;
+}
+
+.footer:before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 5px;
+    background: linear-gradient(90deg, var(--primary-color), var(--accent-color));
+}
+
+.footer-logo {
+    margin-bottom: 1.5rem;
+    display: inline-block;
+}
+
+.footer-logo img {
+    height: 50px;
+}
+
+.footer-about p {
+    color: rgba(255, 255, 255, 0.7);
+    margin-bottom: 1.5rem;
+}
+
+.social-links {
+    display: flex;
+    gap: 15px;
+    margin-top: 1.5rem;
+}
+
+.social-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.1);
+    color: #fff;
+    font-size: 1rem;
+    transition: var(--transition);
+}
+
+.social-link:hover {
+    background: var(--accent-color);
+    color: #fff;
+    transform: translateY(-3px);
+}
+
+.footer-title {
+    color: #fff;
+    font-size: 1.25rem;
+    font-weight: 600;
+    margin-bottom: 1.5rem;
+    position: relative;
+    padding-bottom: 10px;
+}
+
+.footer-title:after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 40px;
+    height: 2px;
+    background: var(--accent-color);
+}
+
+.footer-links {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.footer-links li {
+    margin-bottom: 10px;
+}
+
+.footer-links a {
+    color: rgba(255, 255, 255, 0.7);
+    transition: var(--transition);
+    display: block;
+    padding: 5px 0;
+}
+
+.footer-links a:hover {
+    color: #fff;
+    padding-left: 5px;
+}
+
+.contact-info {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.contact-info li {
+    position: relative;
+    padding-left: 35px;
+    margin-bottom: 15px;
+    color: rgba(255, 255, 255, 0.7);
+}
+
+.contact-info i {
+    position: absolute;
+    left: 0;
+    top: 5px;
+    color: var(--accent-color);
+    font-size: 1.1rem;
+}
+
+.contact-info a {
+    color: rgba(255, 255, 255, 0.7);
+    transition: var(--transition);
+}
+
+.contact-info a:hover {
+    color: #fff;
+    text-decoration: none;
+}
+
+.footer-bottom {
+    background: rgba(0, 0, 0, 0.1);
+    padding: 20px 0;
+    margin-top: 60px;
+    text-align: center;
+    color: rgba(255, 255, 255, 0.5);
+    font-size: 0.9rem;
+}
+
+.footer-bottom a {
+    color: var(--accent-color);
+    font-weight: 500;
+}
+
+/* Back to Top Button */
+.back-to-top {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: 50px;
+    height: 50px;
+    background: var(--accent-color);
+    color: #fff;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    opacity: 0;
+    visibility: hidden;
+    transition: var(--transition);
+    z-index: 999;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+.back-to-top.visible {
+    opacity: 1;
+    visibility: visible;
+}
+
+.back-to-top:hover {
+    background: var(--primary-color);
+    color: #fff;
+    transform: translateY(-5px);
+}
+
+/* Responsive Styles */
+@media (max-width: 1199.98px) {
+    .hero-title {
+        font-size: 3.5rem;
+    }
+}
+
+@media (max-width: 991.98px) {
+    .section-padding {
+        padding: 5rem 0;
+    }
+    
+    .hero-title {
+        font-size: 3rem;
+    }
+    
+    .hero-subtitle {
+        font-size: 1.1rem;
+    }
+    
+    .navbar-collapse {
+        background: #fff;
+        padding: 1rem;
+        border-radius: 8px;
+        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+        margin-top: 15px;
+    }
+    
+    .navbar-nav {
+        padding: 10px 0;
+    }
+    
+    .navbar .nav-link {
+        padding: 10px 0;
+        margin: 0;
+    }
+    
+    .navbar .nav-link:after {
+        display: none;
+    }
+    
+    .hero-section {
+        text-align: center;
+        padding: 150px 0 80px;
+    }
+    
+    .hero-buttons .btn {
+        margin: 0 0.5rem 1rem;
+    }
+    
+    .feature-card {
+        margin-bottom: 30px;
+    }
+}
+
+@media (max-width: 767.98px) {
+    :root {
+        --section-padding: 4rem 0;
+    }
+    
+    h1 { font-size: 2.5rem; }
+    h2 { font-size: 2rem; }
+    h3 { font-size: 1.5rem; }
+    
+    .hero-title {
+        font-size: 2.5rem;
+    }
+    
+    .hero-subtitle {
+        font-size: 1rem;
+    }
+    
+    .section-title {
+        margin-bottom: 3rem;
+    }
+    
+    .newsletter-title {
+        font-size: 1.8rem;
+    }
+    
+    .newsletter-form .btn {
+        position: relative;
+        top: 0;
+        right: 0;
+        width: 100%;
+        margin-top: 15px;
+    }
+    
+    .footer {
+        padding: 60px 0 0;
+    }
+    
+    .footer-widget {
+        margin-bottom: 40px;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .hero-title {
+        font-size: 2rem;
+    }
+    
+    .btn {
+        padding: 0.6rem 1.5rem;
+        font-size: 0.9rem;
+    }
+    
+    .back-to-top {
+        width: 40px;
+        height: 40px;
+        font-size: 1rem;
+        bottom: 20px;
+        right: 20px;
+    }
+}
+
+/* Animation Classes */
+.fade-in {
+    animation: fadeIn 1s ease-in-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Utility Classes */
+.bg-light { background-color: var(--light-color) !important; }
+.text-primary { color: var(--primary-color) !important; }
+.bg-primary { background-color: var(--primary-color) !important; }
+.bg-dark { background-color: var(--dark-color) !important; }
+.rounded-lg { border-radius: var(--border-radius) !important; }
+.shadow { box-shadow: var(--box-shadow) !important; }
+.transition { transition: var(--transition) !important; }
+
+/* Navbar Hover Animation */
+.nav-link { position: relative; transition: color 0.3s ease; }
+.nav-link::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    bottom: -3px;
+    left: 0;
+    background-color: #E74C3C;
+    transition: width 0.3s ease;
+}
+.nav-link:hover::after { width: 100%; }
+
+/* Button Hover Animation */
+.btn { transition: all 0.3s ease; }
+.btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+/* Product Card Hover */
+.product-card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.product-card:hover {
+    transform: translateY(-5px) scale(1.02);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+}
+.product-card .btn {
+    opacity: 0;
+    transform: translateY(10px);
+    transition: all 0.3s ease;
+}
+.product-card:hover .btn {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Feature Card Hover */
+.feature-card { transition: transform 0.3s ease; }
+.feature-card:hover { transform: translateY(-5px); }
+
+/* Artisan Image Hover */
+.artisan-img { transition: transform 0.3s ease; }
+.artisan-img:hover { transform: scale(1.1); }
+
+/* Hero Section - Fixed Height */
+.hero-section {
+  height: 100vh;
+  display: flex;
+  align-items: stretch;
+}
+.hero-text-col, .hero-img-container {
+  height: 100%;
+}
+.hero-text {
+  color: white;
+}
+.hero-text h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 3rem;
+}
+.hero-img-container {
+  position: relative;
+  overflow: hidden;
+}
+.hero-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.2);
+  animation: zoomIn 1.5s ease forwards, float 6s ease-in-out infinite;
+}
+/* Zoom without layout shift */
+@keyframes zoomIn {
+  from { transform: scale(1.2); }
+  to { transform: scale(1); }
+}
+/* Floating effect */
+@keyframes float {
+  0% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-10px) scale(1); }
+  100% { transform: translateY(0) scale(1); }
+}
+
+/* Cart Badge */
+.cart-count {
+    background: #E74C3C;
+    color: white;
+    border-radius: 50%;
+    padding: 2px 6px;
+    font-size: 0.7rem;
+    position: absolute;
+    top: 0;
+    right: -5px;
+}
+</style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-light bg-white fixed-top">
+<div class="container">
+<a class="navbar-brand d-flex align-items-center" href="#top">
+<img src="./Yellow E-commerce Shop Bag Store Logo (1)-1.png" alt="Logo" class="logo-img me-2"/>
+<span class="brand-text fw-bold">TRIBAL WEAR</span>
+</a>
+<button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+<span class="navbar-toggler-icon"></span>
+</button>
+<div class="collapse navbar-collapse" id="mainNav">
+<ul class="navbar-nav ms-auto align-items-lg-center">
+  <li class="nav-item"><a class="nav-link" href="#shop">Shop</a></li>
+  <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+  <li class="nav-item"><a class="nav-link" href="#artisans">Artisans</a></li>
+  <li class="nav-item"><a class="nav-link" href="#why-us">Why Us</a></li>
+  <li class="nav-item"><a class="btn btn-outline-primary ms-lg-2" href="seller-register.html">Become a Seller</a></li>
+  <li class="nav-item"><a class="btn btn-primary ms-lg-2" href="seller-dashboard.html">Seller Dashboard</a></li>
+  <li class="nav-item ms-lg-3 position-relative">
+    <a class="nav-link" href="#">
+      <i class="fa-solid fa-bag-shopping"></i>
+      <span class="cart-count" id="cartCount">0</span>
+    </a>
+  </li>
+</ul>
+
+</div>
+</div>
+</nav>
+
+<!-- Hero -->
+<!-- Hero Section -->
+<header class="hero-section">
+  <div class="container">
+    <div class="hero-content">
+      <div class="hero-text">
+        <span class="hero-subtitle">Handcrafted with Tradition</span>
+        <h1>Discover Authentic Tribal Handicrafts</h1>
+        <p class="hero-description">Each piece in our collection is meticulously crafted by skilled artisans, preserving centuries-old techniques and telling unique cultural stories.</p>
+        <div class="hero-buttons">
+          <a href="#shop" class="btn btn-primary">
+            <span>Shop Collection</span>
+            <i class="fas fa-arrow-right"></i>
+          </a>
+          <a href="#about" class="btn btn-text">
+            <span>Our Story</span>
+            <i class="fas fa-play-circle"></i>
+          </a>
+        </div>
+        <div class="hero-features">
+          <div class="feature">
+            <i class="fas fa-truck"></i>
+            <span>Free Shipping</span>
+          </div>
+          <div class="feature">
+            <i class="fas fa-shield-alt"></i>
+            <span>Secure Checkout</span>
+          </div>
+          <div class="feature">
+            <i class="fas fa-hand-holding-heart"></i>
+            <span>Ethically Sourced</span>
+          </div>
+        </div>
+      </div>
+      <div class="hero-image">
+        <div class="image-container">
+          <img src="generated-image (14).png" alt="Tribal Handicrafts" class="main-image">
+          <div class="floating-badge">
+            <span>New Arrivals</span>
+          </div>
+          <div class="floating-card">
+            <div class="card-icon">
+              <i class="fas fa-award"></i>
+            </div>
+            <div class="card-text">
+              <span>Handmade</span>
+              <small>Premium Quality</small>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <!-- Scroll Indicator -->
+  <div class="scroll-indicator">
+    <span>Scroll to explore</span>
+    <div class="mouse">
+      <div class="wheel"></div>
+    </div>
+  </div>
+</header>
+
+<!-- Products -->
+<section id="shop" class="section-padding bg-light">
+<div class="container">
+<h2 class="text-center mb-4">Featured Products</h2>
+<div class="row g-4">
+<div class="col-md-4">
+  <div class="card product-card">
+    <img src="Bodos-Dokhona-Set-18-1600x1600.webp">
+    <div class="card-body text-center">
+      <h5>Bodo Dokhona Set</h5>
+      <p class="fw-bold">₹2,999</p>
+      <button class="btn btn-primary add-to-cart">Add to Cart</button>
+    </div>
+  </div>
+</div>
+<div class="col-md-4">
+  <div class="card product-card">
+    <img src="Naga-Scarf-MultiFaced_-Mao-Tribe-600x800.jpeg">
+    <div class="card-body text-center">
+      <h5>Naga Scarf</h5>
+      <p class="fw-bold">₹1,499</p>
+      <button class="btn btn-primary add-to-cart">Add to Cart</button>
+    </div>
+  </div>
+</div>
+<div class="col-md-4">
+  <div class="card product-card">
+    <img src="po3gt_512.webp">
+    <div class="card-body text-center">
+      <h5>Tribal Shawl</h5>
+      <p class="fw-bold">₹1,799</p>
+      <button class="btn btn-primary add-to-cart">Add to Cart</button>
+    </div>
+  </div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- About -->
+<section id="about" class="section-padding">
+<div class="container text-center">
+<h2>About Us</h2>
+<p>We connect Northeast India's artisans with the world, ensuring fair pay and cultural preservation.</p>
+</div>
+</section>
+
+<!-- Artisans -->
+<section id="artisans" class="section-padding bg-light">
+<div class="container">
+<h2 class="text-center mb-4">Meet the Artisans</h2>
+<div class="row text-center">
+<div class="col-md-4"><img src="generated-image (14).png" class="artisan-img rounded-circle mb-2"><p>Lungliu • Naga</p></div>
+<div class="col-md-4"><img src="Bodos-Dokhona-Set-18-1600x1600.webp" class="artisan-img rounded-circle mb-2"><p>Rwngwra • Bodo</p></div>
+<div class="col-md-4"><img src="Naga-Scarf-MultiFaced_-Mao-Tribe-600x800.jpeg" class="artisan-img rounded-circle mb-2"><p>Atikho • Mao</p></div>
+</div>
+</div>
+</section>
+
+<!-- Why Us -->
+<section id="why-us" class="section-padding">
+<div class="container">
+<h2 class="text-center mb-4">Why Shop with Us?</h2>
+<div class="row text-center g-4">
+<div class="col-md-3 feature-card p-3"><i class="fa-solid fa-leaf fa-2x mb-2"></i><h5>Eco-Friendly</h5></div>
+<div class="col-md-3 feature-card p-3"><i class="fa-solid fa-hand-holding-heart fa-2x mb-2"></i><h5>Fair Trade</h5></div>
+<div class="col-md-3 feature-card p-3"><i class="fa-solid fa-certificate fa-2x mb-2"></i><h5>Authentic</h5></div>
+<div class="col-md-3 feature-card p-3"><i class="fa-solid fa-truck fa-2x mb-2"></i><h5>Pan-India Shipping</h5></div>
+</div>
+</div>
+</section>
+
+<!-- Footer -->
+<footer class="py-4 border-top text-center"><p>© <span id="year"></span> Tribal Wear</p></footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+document.getElementById('year').textContent=new Date().getFullYear();
+let cartCount = 0;
+document.querySelectorAll('.add-to-cart').forEach(btn => {
+  btn.addEventListener('click', () => {
+    cartCount++;
+    document.getElementById('cartCount').textContent = cartCount;
+  });
+});
+</script>
+</body>
+</html>
